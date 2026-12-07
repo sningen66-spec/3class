@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Промежуточное оценивание — Информатика 3 класс (Scratch, 2 четверть)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2a52be;
+    --primary-light: #ebf3fd;
+    --text: #222b3a;
+    --muted: #5a677d;
+    --border: #dce3ee;
+    --ok: #1e8e3e;
+    --ok-bg: #e6f4ea;
+    --err: #d93025;
+    --err-bg: #fce8e6;
+    --sc-motion: #4c97ff;
+    --sc-looks: #9966ff;
+    --sc-events: #ffbf00;
+    --sc-control: #ffab19;
+    --sc-sensing: #5cb1d6;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 24px auto;
+    padding: 0 16px 48px;
+  }
+
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--primary);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(20, 40, 80, 0.05);
+  }
+
+  .school-tag {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--primary);
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .variant-tag {
+    font-size: 13px;
+    color: var(--muted);
+    background: #f1f4f9;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+
+  .student-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .student-box input {
+    flex: 1;
+    min-width: 240px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .student-box input:focus {
+    border-color: var(--primary);
+  }
+
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eef3fc;
+    border-left: 5px solid var(--primary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px;
+    font-weight: 700;
+    color: #1a365d;
+  }
+
+  .section-pts {
+    background: #fff;
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid #c9daf8;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    transition: border-color 0.2s;
+  }
+
+  .q-card.correct {
+    border-color: var(--ok);
+    background: #fbfefc;
+  }
+
+  .q-card.wrong {
+    border-color: var(--err);
+    background: #fffafa;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .q-pts {
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--muted);
+    background: #f1f4f9;
+    padding: 2px 9px;
+    border-radius: 6px;
+    height: fit-content;
+  }
+
+  .scratch-script {
+    background: #f8fafd;
+    border: 1px dashed #c4d1e6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 460px;
+  }
+
+  .sb {
+    display: inline-block;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.16);
+    width: fit-content;
+  }
+  .sb-events { background: var(--sc-events); color: #3a2a00; }
+  .sb-motion { background: var(--sc-motion); }
+  .sb-looks { background: var(--sc-looks); }
+  .sb-control { background: var(--sc-control); }
+  .sb-sensing { background: var(--sc-sensing); }
+  .sb-indent { margin-left: 22px; }
+  .sb-bug { outline: 2px dashed #d93025; outline-offset: 2px; }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    background: #fff;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 15px;
+  }
+
+  .opt-label:hover {
+    background: #f5f9ff;
+    border-color: #aac4f0;
+  }
+
+  .opt-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+  }
+
+  .feedback.show-ok {
+    display: block;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  .feedback.show-err {
+    display: block;
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.08s, opacity 0.2s;
+  }
+
+  button:active { transform: scale(0.99); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-submit {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(42, 82, 190, 0.28);
+  }
+
+  .btn-reset {
+    background: #e4eaf3;
+    color: #2b3a52;
+  }
+
+  #result-panel {
+    display: none;
+    margin-top: 24px;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 16px rgba(20, 40, 80, 0.08);
+  }
+
+  .score-big {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .bd-item {
+    background: #f6f9fe;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .status-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    background: #f1f4f9;
+    color: var(--text);
+  }
+  .status-ok { background: var(--ok-bg); color: var(--ok); }
+  .status-warn { background: #fef7e0; color: #b06000; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="school-tag">КГУ «СОШ № 1 им. Н. Г. Чернышевского» • Кабинет № 32 • Информатика • 3 «А» класс</div>
+    <h1>Промежуточное оценивание: Создание игры в среде Scratch (2 четверть)</h1>
+    <div style="font-size: 14.5px; color: var(--muted);">
+      Темы: циклы и поиск ошибок, работа со сценой и фонами, взаимодействие нескольких персонажей, смена костюмов.
+    </div>
+    <div class="meta-bar">
+      <span class="badge">Максимальный балл: 14 баллов</span>
+      <span class="variant-tag" id="variantBadge">Вариант #0000</span>
+    </div>
+    <div class="student-box">
+      <input type="text" id="studentName" placeholder="Введи свою Фамилию и Имя (например: Ахметов Дамир)" autocomplete="off">
+    </div>
+  </header>
+
+  <form id="quizForm">
+    <div id="quizContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" id="submitBtn" onclick="checkQuiz()">Проверить и отправить результат (14 баллов)</button>
+      <button type="button" class="btn-reset" onclick="initNewVariant()">Новый вариант / Сбросить</button>
+    </div>
+  </form>
+
+  <div id="result-panel">
+    <div style="font-size: 15px; color: var(--muted);" id="resStudent"></div>
+    <div class="score-big" id="resTotal"></div>
+    <div id="resLevel" style="font-weight: 700; font-size: 16px;"></div>
+    <div class="breakdown" id="resBreakdown"></div>
+    <div class="status-msg" id="resStatus"></div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // ВСТАВЬТЕ СЮДА URL ВАШЕГО ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT (после развёртывания)
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxI1L0ALee4o4bojEnhBBG3pPYZEnDsD0LAcz_mY9Dlq5OG1SfSjbAmLTpkiR1X_Iqv/exec";
+  // =========================================================================
+
+  let currentQuestions = [];
+  let variantCode = "";
+  let alreadySubmitted = false;
+
+  // Утилиты рандомизации
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildQuestions() {
+    // Случайные параметры для уникальности вариантов у соседей по парте
+    const q1Reps = pick([6, 8, 10, 12, 15]);
+    const q2Reps = pick([8, 10, 12, 14]);
+    const q2Step = pick([8, 10, 12, 15]);
+
+    const q3Reps = pick([4, 5, 6, 7, 8]);
+    const q3Steps = pick([10, 15, 20, 25]);
+    const q3Hero = pick(["кот", "динозаврик", "цыплёнок", "робот"]);
+
+    const q4Reps = pick([3, 4, 5, 6, 7, 8]);
+    const q4Steps = pick([10, 12, 15, 20, 25]);
+    const q4Correct = q4Reps * q4Steps;
+    const q4Wrong1 = q4Reps + q4Steps;
+    const q4Wrong2 = q4Steps;
+
+    const q6Loc = pick(["Планета 1", "Космопорт", "Подводный мир", "Волшебный лес", "Старт"]);
+
+    const q8Pair = pick([
+      ["рыбка Немо", "рыбка Дори"],
+      ["Космонавт", "Инопланетянин"],
+      ["Кот", "Щенок"],
+      ["Динозаврик", "Птичка"]
+    ]);
+
+    const q9Secs = pick([2, 3, 4]);
+
+    const q11Hero = pick(["Персонаж 1", "Путешественник", "Немо", "Космонавт"]);
+
+    const q13Reps = pick([10, 12, 15, 20]);
+    const q13Wait = pick(["0.1", "0.15", "0.2", "0.25"]);
+    const q13Hero = pick(["динозаврик", "кот", "пингвин", "щенок"]);
+
+    return [
+      // --- РАЗДЕЛ 1: ЦИКЛЫ И ПОИСК ОШИБОК (4 балла) ---
+      {
+        id: 1,
+        sec: 1,
+        secTitle: "Раздел 1. Циклические алгоритмы и поиск ошибок (Цель 3.4.1.1)",
+        secMax: 4,
+        question: `1. Какой блок в Scratch используется, чтобы повторить группу команд заданное число раз (например, ${q1Reps} раз при прыжке)?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-control">повторить ${q1Reps} раз</span>`, correct: true },
+          { html: `<span class="sb sb-control">ждать ${q1Reps} секунд</span>`, correct: false },
+          { html: `<span class="sb sb-motion">идти ${q1Reps} шагов</span>`, correct: false }
+        ],
+        explanation: `Оранжевый блок «повторить ${q1Reps} раз» из группы «Управление» повторяет вложенные команды нужное число раз.`
+      },
+      {
+        id: 2,
+        sec: 1,
+        question: `2. Найди ошибку в скрипте прыжка: персонаж должен подпрыгнуть вверх и вернуться обратно на землю, но вместо этого улетает к потолку!`,
+        scriptHtml: `
+          <span class="sb sb-events">когда клавиша [пробел] нажата</span>
+          <span class="sb sb-control">повторить ${q2Reps} раз</span>
+          <span class="sb sb-motion sb-indent">изменить y на ${q2Step}</span>
+          <span class="sb sb-control">повторить ${q2Reps} раз</span>
+          <span class="sb sb-motion sb-indent sb-bug">изменить y на ${q2Step}</span>
+        `,
+        options: [
+          { html: `Во втором цикле забыт знак «минус»: нужно <b>изменить y на -${q2Step}</b>`, correct: true },
+          { html: `Вместо клавиши «пробел» нужно поставить зелёный флажок`, correct: false },
+          { html: `Нужно увеличить число повторов до ${q2Reps * 2}`, correct: false }
+        ],
+        explanation: `Чтобы персонаж опустился вниз по вертикальной оси Y, нужно отрицательное число: изменить y на -${q2Step}.`
+      },
+      {
+        id: 3,
+        sec: 1,
+        question: `3. Ученик хотел, чтобы ${q3Hero} прошёл по ${q3Steps} шагов ${q3Reps} раз, но герой делает всего 1 шаг и останавливается. Почему так происходит?`,
+        scriptHtml: `
+          <span class="sb sb-events">когда ⚑ нажат</span>
+          <span class="sb sb-motion">идти ${q3Steps} шагов</span>
+          <span class="sb sb-control sb-bug">повторить ${q3Reps} раз (внутри пусто)</span>
+        `,
+        options: [
+          { html: `Блок «повторить ${q3Reps} раз» стоит после команды движения, а должен «обнимать» её сверху`, correct: true },
+          { html: `Внутри цикла обязательно должен стоять блок звука`, correct: false },
+          { html: `Число шагов должно быть меньше ${q3Reps}`, correct: false }
+        ],
+        explanation: `Блок «повторить» работает как контейнер и должен охватывать команду движения сверху.`
+      },
+      {
+        id: 4,
+        sec: 1,
+        question: `4. Сколько всего шагов пройдёт персонаж, если выполнить этот скрипт?`,
+        scriptHtml: `
+          <span class="sb sb-control">повторить ${q4Reps} раз</span>
+          <span class="sb sb-motion sb-indent">идти ${q4Steps} шагов</span>
+        `,
+        options: [
+          { html: `${q4Correct} шагов`, correct: true },
+          { html: `${q4Wrong1} шагов`, correct: false },
+          { html: `${q4Wrong2} шагов`, correct: false }
+        ],
+        explanation: `${q4Reps} повторений × ${q4Steps} шагов = ${q4Correct} шагов.`
+      },
+
+      // --- РАЗДЕЛ 2: СЦЕНА И ФОНЫ (3 балла) ---
+      {
+        id: 5,
+        sec: 2,
+        secTitle: "Раздел 2. Работа со сценой и фонами (Цель 3.2.1.2)",
+        secMax: 3,
+        question: `5. В какой категории палитры блоков находятся команды для переключения фонов сцены?`,
+        scriptHtml: "",
+        options: [
+          { html: `Внешний вид (фиолетовые блоки)`, correct: true },
+          { html: `Движение (синие блоки)`, correct: false },
+          { html: `Сенсоры (голубые блоки)`, correct: false }
+        ],
+        explanation: `За внешний вид сцены и персонажей отвечают фиолетовые блоки категории «Внешний вид».`
+      },
+      {
+        id: 6,
+        sec: 2,
+        question: `6. Какой блок нужно поставить в начале игры (по зелёному флажку), чтобы путешествие всегда начиналось с локации «${q6Loc}»?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-looks">переключить фон на [${q6Loc}]</span>`, correct: true },
+          { html: `<span class="sb sb-looks">следующий костюм</span>`, correct: false },
+          { html: `<span class="sb sb-motion">повернуть на 90 градусов</span>`, correct: false }
+        ],
+        explanation: `Команда «переключить фон на [${q6Loc}]» устанавливает конкретный стартовый фон.`
+      },
+      {
+        id: 7,
+        sec: 2,
+        question: `7. В проекте «Прогулка» герой доходит до правого края экрана и попадает в новую локацию. Какая связка блоков делает это?`,
+        scriptHtml: "",
+        options: [
+          { html: `Проверка касания края + <span class="sb sb-looks">следующий фон</span> + возврат персонажа к левому краю`, correct: true },
+          { html: `Только блок <span class="sb sb-control">стоп всё</span>`, correct: false },
+          { html: `Блок <span class="sb sb-looks">спрятаться</span> без смены фона`, correct: false }
+        ],
+        explanation: `При достижении правого края переключается фон, а герой возвращается к левому краю для продолжения пути.`
+      },
+
+      // --- РАЗДЕЛ 3: ПЕРСОНАЖИ И ВЗАИМОДЕЙСТВИЕ (4 балла) ---
+      {
+        id: 8,
+        sec: 3,
+        secTitle: "Раздел 3. Взаимодействие нескольких персонажей (Цель 3.4.2.2)",
+        secMax: 4,
+        question: `8. На сцене два персонажа: ${q8Pair[0]} и ${q8Pair[1]}. Где хранятся их программы (скрипты)?`,
+        scriptHtml: "",
+        options: [
+          { html: `У каждого персонажа (спрайта) своя отдельная область для скриптов`, correct: true },
+          { html: `Все команды для обоих героев всегда пишутся только внутри Сцены`, correct: false },
+          { html: `В Scratch нельзя создавать больше одного персонажа`, correct: false }
+        ],
+        explanation: `Каждый спрайт имеет собственную вкладку кода и независимые скрипты.`
+      },
+      {
+        id: 9,
+        sec: 3,
+        question: `9. Первый герой говорит приветствие ${q9Secs} секунды. Что нужно поставить в начале скрипта второго героя, чтобы они не говорили одновременно?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-control">ждать ${q9Secs} секунд</span>`, correct: true },
+          { html: `<span class="sb sb-motion">идти ${q9Secs} шагов</span>`, correct: false },
+          { html: `<span class="sb sb-looks">изменить размер на ${q9Secs}</span>`, correct: false }
+        ],
+        explanation: `Пауза «ждать ${q9Secs} секунд» позволяет второму герою дослушать реплику первого и ответить по очереди.`
+      },
+      {
+        id: 10,
+        sec: 3,
+        question: `10. Второй персонаж стоит справа и должен смотреть влево (направление -90), но при повороте он встал вверх ногами! Какой блок это исправит?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-motion">установить способ вращения [влево-вправо]</span>`, correct: true },
+          { html: `<span class="sb sb-looks">следующий фон</span>`, correct: false },
+          { html: `<span class="sb sb-control">ждать 1 секунд</span>`, correct: false }
+        ],
+        explanation: `Способ вращения «влево-вправо» разворачивает спрайт зеркально без переворачивания вверх ногами.`
+      },
+      {
+        id: 11,
+        sec: 3,
+        question: `11. Как сделать так, чтобы второй персонаж начал отвечать ровно в тот момент, когда «${q11Hero}» подойдёт и коснётся его?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-control">ждать до &lt;касается [${q11Hero}]?&gt;</span>`, correct: true },
+          { html: `<span class="sb sb-motion">плыть 1 секунд в случайное положение</span>`, correct: false },
+          { html: `<span class="sb sb-looks">убрать графические эффекты</span>`, correct: false }
+        ],
+        explanation: `Связка «ждать до <касается ...?>» автоматически запускает ответ в момент встречи персонажей.`
+      },
+
+      // --- РАЗДЕЛ 4: КОСТЮМЫ И АНИМАЦИЯ (3 балла) ---
+      {
+        id: 12,
+        sec: 4,
+        secTitle: "Раздел 4. Смена костюмов и анимация (Цель 3.2.1.2)",
+        secMax: 3,
+        question: `12. Для чего нужны разные костюмы у одного персонажа в Scratch?`,
+        scriptHtml: "",
+        options: [
+          { html: `Чтобы создавать анимацию движения (шаги, взмахи крыльев) и менять эмоции персонажа`, correct: true },
+          { html: `Чтобы сохранять файл проекта на Рабочий стол`, correct: false },
+          { html: `Чтобы менять громкость звука на компьютере`, correct: false }
+        ],
+        explanation: `Костюмы — это разные кадры или состояния одного и того же спрайта.`
+      },
+      {
+        id: 13,
+        sec: 4,
+        question: `13. В проекте «Утренняя пробежка» ${q13Hero} перебирает лапами в цикле. Что произойдёт, если убрать блок «ждать ${q13Wait} секунд» между сменой костюмов?`,
+        scriptHtml: `
+          <span class="sb sb-control">повторить ${q13Reps} раз</span>
+          <span class="sb sb-looks sb-indent">следующий костюм</span>
+          <span class="sb sb-motion sb-indent">идти 10 шагов</span>
+          <span class="sb sb-control sb-indent sb-bug">ждать ${q13Wait} секунд</span>
+        `,
+        options: [
+          { html: `Костюмы будут мелькать слишком быстро, и плавного бега не получится`, correct: true },
+          { html: `Герой совсем перестанет двигаться`, correct: false },
+          { html: `Программа выдаст ошибку и закроется`, correct: false }
+        ],
+        explanation: `Без небольшой задержки (${q13Wait} сек) компьютер переключает костюмы мгновенно, и движение сливается.`
+      },
+      {
+        id: 14,
+        sec: 4,
+        question: `14. У героя 4 костюма: спокойный (a), бег (b), радость (c) и грусть (d). Какой блок поставить в конце, чтобы герой точно показал радость?`,
+        scriptHtml: "",
+        options: [
+          { html: `<span class="sb sb-looks">изменить костюм на [радость (c)]</span>`, correct: true },
+          { html: `<span class="sb sb-looks">следующий костюм</span>`, correct: false },
+          { html: `<span class="sb sb-looks">переключить фон на [радость (c)]</span>`, correct: false }
+        ],
+        explanation: `Команда «изменить костюм на [...]» включает конкретный нужный костюм, а не просто следующий по списку.`
+      }
+    ];
+  }
+
+  function initNewVariant() {
+    alreadySubmitted = false;
+    variantCode = "V-" + randInt(1000, 9999);
+    document.getElementById("variantBadge").textContent = "Вариант " + variantCode;
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("result-panel").style.display = "none";
+
+    const rawQuestions = buildQuestions();
+    // Перемешиваем варианты ответов внутри каждого вопроса
+    currentQuestions = rawQuestions.map(q => ({
+      ...q,
+      shuffledOptions: shuffle(q.options)
+    }));
+
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+    let lastSec = 0;
+
+    currentQuestions.forEach(q => {
+      if (q.sec !== lastSec) {
+        lastSec = q.sec;
+        const secDiv = document.createElement("div");
+        secDiv.className = "section-title";
+        secDiv.innerHTML = `<span>${q.secTitle}</span><span class="section-pts">${q.secMax} балла</span>`;
+        container.appendChild(secDiv);
+      }
+
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-q${q.id}`;
+
+      const scriptBlock = q.scriptHtml ? `<div class="scratch-script">${q.scriptHtml}</div>` : "";
+      const optsHtml = q.shuffledOptions.map((opt, idx) => `
+        <label class="opt-label">
+          <input type="radio" name="q${q.id}" value="${idx}">
+          <span>${opt.html}</span>
+        </label>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span>${q.question}</span>
+          <span class="q-pts">1 балл</span>
+        </div>
+        ${scriptBlock}
+        <div class="options">${optsHtml}</div>
+        <div class="feedback" id="fb-q${q.id}"></div>
+      `;
+      container.appendChild(card);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function checkQuiz() {
+    const nameInput = document.getElementById("studentName");
+    const studentName = nameInput.value.trim();
+    if (!studentName) {
+      alert("Пожалуйста, сначала введи свою Фамилию и Имя в верхней строке!");
+      nameInput.focus();
+      return;
+    }
+
+    let totalScore = 0;
+    const secScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    const secMax = { 1: 4, 2: 3, 3: 4, 4: 3 };
+    const details = [];
+
+    currentQuestions.forEach(q => {
+      const card = document.getElementById(`card-q${q.id}`);
+      const fb = document.getElementById(`fb-q${q.id}`);
+      const selected = card.querySelector(`input[name="q${q.id}"]:checked`);
+
+      card.classList.remove("correct", "wrong");
+      fb.className = "feedback";
+
+      if (!selected) {
+        card.classList.add("wrong");
+        fb.textContent = "Ответ не выбран (0 баллов).";
+        fb.classList.add("show-err");
+        details.push(`В${q.id}:0`);
+        return;
+      }
+
+      const chosenIdx = Number(selected.value);
+      const isOk = q.shuffledOptions[chosenIdx].correct === true;
+
+      if (isOk) {
+        totalScore++;
+        secScores[q.sec]++;
+        card.classList.add("correct");
+        fb.textContent = "✓ +1 балл. " + q.explanation;
+        fb.classList.add("show-ok");
+        details.push(`В${q.id}:1`);
+      } else {
+        card.classList.add("wrong");
+        fb.textContent = "✗ 0 баллов. Подумай ещё раз и проверь подсказку по блокам Scratch.";
+        fb.classList.add("show-err");
+        details.push(`В${q.id}:0`);
+      }
+    });
+
+    const pct = Math.round((totalScore / 14) * 100);
+    let levelText = "";
+    if (totalScore >= 12) levelText = "Уровень: Высокий (отличный результат!)";
+    else if (totalScore >= 8) levelText = "Уровень: Средний (хорошо, но стоит повторить ошибки)";
+    else levelText = "Уровень: Базовый (нужно ещё потренироваться со скриптами Scratch)";
+
+    document.getElementById("resStudent").textContent = `Ученик: ${studentName} (3 «А» класс, кабинет 32) • ${variantCode}`;
+    document.getElementById("resTotal").textContent = `Итоговый балл: ${totalScore} из 14 (${pct}%)`;
+    document.getElementById("resLevel").textContent = levelText;
+
+    document.getElementById("resBreakdown").innerHTML = `
+      <div class="bd-item"><b>1. Циклы и ошибки:</b><br>${secScores[1]} из ${secMax[1]} б.</div>
+      <div class="bd-item"><b>2. Сцена и фоны:</b><br>${secScores[2]} из ${secMax[2]} б.</div>
+      <div class="bd-item"><b>3. Персонажи:</b><br>${secScores[3]} из ${secMax[3]} б.</div>
+      <div class="bd-item"><b>4. Костюмы:</b><br>${secScores[4]} из ${secMax[4]} б.</div>
+    `;
+
+    const panel = document.getElementById("result-panel");
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth" });
+
+    const statusEl = document.getElementById("resStatus");
+    if (APPS_SCRIPT_URL) {
+      if (alreadySubmitted) {
+        statusEl.className = "status-msg status-warn";
+        statusEl.textContent = "Результат этого варианта уже был отправлен в таблицу учителя.";
+        return;
+      }
+      alreadySubmitted = true;
+      statusEl.className = "status-msg";
+      statusEl.textContent = "Отправка результата в Google Таблицу учителя...";
+
+      const payload = {
+        student: studentName,
+        className: "3А",
+        room: "32",
+        variant: variantCode,
+        score: totalScore,
+        maxScore: 14,
+        percent: pct,
+        s1: secScores[1],
+        s2: secScores[2],
+        s3: secScores[3],
+        s4: secScores[4],
+        details: details.join(", ")
+      };
+
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.className = "status-msg status-ok";
+        statusEl.textContent = "✓ Результат успешно записан в Google Таблицу Нины Геннадьевны!";
+      })
+      .catch(() => {
+        alreadySubmitted = false;
+        statusEl.className = "status-msg status-warn";
+        statusEl.textContent = "Не удалось отправить по сети — покажи этот экран Нине Геннадьевне.";
+      });
+    } else {
+      statusEl.className = "status-msg status-warn";
+      statusEl.textContent = "Ссылка Google Таблицы ещё не вставлена в код — покажи этот экран Нине Геннадьевне.";
+    }
+  }
+
+  // Запуск генерации варианта при загрузке страницы
+  window.addEventListener("DOMContentLoaded", initNewVariant);
+</script>
+
+</body>
+</html>
